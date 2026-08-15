@@ -7,54 +7,78 @@ import { ChevronLeft, Award, CheckCircle2, XCircle, Sparkles, RefreshCw, Trophy 
 import { getAppStore } from '@/lib/store';
 import confetti from 'canvas-confetti';
 
-const TEST_QUESTIONS = [
+const UNIT_1_TEST_QUESTIONS = [
   {
     id: 'tq1',
-    question: 'Which sentence correctly describes an ongoing lifestyle trend?',
+    question: 'Which question follows the correct word order in the past simple (Question Word + Auxiliary + Subject + Verb)?',
     options: [
-      'More people are working remotely nowadays.',
-      'More people worked remotely nowadays.',
-      'More people work remotely yesterday.',
-      'More people was working remotely nowadays.'
+      'When did you last see your older relatives?',
+      'When you did see your older relatives last?',
+      'When did see you your older relatives last?',
+      'When saw you your older relatives last?'
     ],
-    answer: 'More people are working remotely nowadays.',
-    skill: 'Grammar'
+    answer: 'When did you last see your older relatives?',
+    skill: 'Grammar: Question Forms'
   },
   {
     id: 'tq2',
-    question: 'What is the definition of "Digital Detox"?',
+    question: 'According to Haruki Murakami (Lesson 1.2), why does he run every single day?',
     options: [
-      'Taking a break from electronic devices',
-      'Buying new electronic hardware',
-      'Cleaning your phone screen with soap',
-      'Upgrading your Wi-Fi router'
+      'Because physical discipline helps him maintain consistency as a novelist.',
+      'Because he wants to win the Olympic marathon.',
+      'Because his doctor ordered him to never sit down.',
+      'Because he dislikes writing novels.'
     ],
-    answer: 'Taking a break from electronic devices',
-    skill: 'Vocabulary'
+    answer: 'Because physical discipline helps him maintain consistency as a novelist.',
+    skill: 'Listening & Reading'
   },
   {
     id: 'tq3',
-    question: 'According to Dr. Sarah, when is it recommended to turn off notifications?',
+    question: 'Where does an adverb of frequency (usually, always) go with the verb "to be"?',
     options: [
-      'After 8 PM to rest your brain before sleep',
-      'During breakfast only',
-      'Never',
-      'At 3 PM every afternoon'
+      'AFTER the verb to be (e.g., "He is never worried").',
+      'BEFORE the verb to be (e.g., "He never is worried").',
+      'At the very end of the sentence only.',
+      'In front of the question mark.'
     ],
-    answer: 'After 8 PM to rest your brain before sleep',
-    skill: 'Listening'
+    answer: 'AFTER the verb to be (e.g., "He is never worried").',
+    skill: 'Grammar: Frequency Adverbs'
   },
   {
     id: 'tq4',
-    question: 'Why are micro-habits effective for daily routines?',
+    question: 'Which phrase is an incorrect collocation with the verb "have"?',
     options: [
-      'They eliminate friction and build permanent behavioral changes.',
-      'They require 3 hours of intense workout.',
-      'They are impossible to form.',
-      'They require hiring a personal assistant.'
+      'have shopping',
+      'have a lie-in',
+      'have an early night',
+      'have a family meal'
     ],
-    answer: 'They eliminate friction and build permanent behavioral changes.',
-    skill: 'Reading'
+    answer: 'have shopping',
+    skill: 'Vocabulary: Collocations'
+  },
+  {
+    id: 'tq5',
+    question: 'Which of the following sentences uses the word "record" as a NOUN?',
+    options: [
+      'The athlete set a new world record.',
+      'Please record the audio lecture for me.',
+      'They will record their interview tomorrow.',
+      'She records her daily expenses every evening.'
+    ],
+    answer: 'The athlete set a new world record.',
+    skill: 'Vocabulary: Nouns & Verbs'
+  },
+  {
+    id: 'tq6',
+    question: 'How do you politely disagree with someone while acknowledging their point?',
+    options: [
+      'I see your point, but I still think...',
+      'You are completely wrong!',
+      'I do not care about your opinion.',
+      'That makes no sense at all.'
+    ],
+    answer: 'I see your point, but I still think...',
+    skill: 'Functional Language: Opinions'
   }
 ];
 
@@ -69,20 +93,20 @@ export default function TestPage() {
     setUserAnswers((prev) => ({ ...prev, [qId]: option }));
   };
 
-  const isAllAnswered = Object.keys(userAnswers).length === TEST_QUESTIONS.length;
+  const isAllAnswered = Object.keys(userAnswers).length === UNIT_1_TEST_QUESTIONS.length;
 
-  const score = TEST_QUESTIONS.reduce((acc, q) => {
+  const score = UNIT_1_TEST_QUESTIONS.reduce((acc, q) => {
     return userAnswers[q.id] === q.answer ? acc + 1 : acc;
   }, 0);
 
-  const accuracy = Math.round((score / TEST_QUESTIONS.length) * 100);
+  const accuracy = Math.round((score / UNIT_1_TEST_QUESTIONS.length) * 100);
 
   const handleSubmit = () => {
     setIsSubmitted(true);
-    store.recordTestScore('unit-b1-1', score, TEST_QUESTIONS.length);
+    store.recordTestScore('unit-preint-1', score, UNIT_1_TEST_QUESTIONS.length);
 
     try {
-      confetti({ particleCount: 80, spread: 70, origin: { y: 0.7 } });
+      confetti({ particleCount: 90, spread: 75, origin: { y: 0.7 } });
     } catch (e) {}
   };
 
@@ -97,20 +121,25 @@ export default function TestPage() {
         </Link>
       </div>
 
-      <div className="p-8 rounded-3xl bg-slate-900 text-white space-y-3 shadow-xl">
-        <span className="text-xs font-extrabold text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
-          <Award className="w-4 h-4" /> Comprehensive Unit Diagnostic Test
+      {/* Header */}
+      <div className="p-8 rounded-3xl bg-slate-950 text-white space-y-3 shadow-xl border border-slate-800">
+        <span className="text-xs font-black text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
+          <Award className="w-4 h-4" /> Navigate B1 Pre-Intermediate Assessment
         </span>
-        <h1 className="text-3xl font-extrabold">Unit 1 Assessment Test</h1>
-        <p className="text-xs text-slate-300">Answer all questions to evaluate your English mastery across Grammar, Vocabulary, Reading & Listening.</p>
+        <h1 className="text-3xl font-black">Unit 1: Time — Diagnostic Test</h1>
+        <p className="text-xs text-slate-300">
+          6 comprehensive questions evaluating your mastery of question forms, frequency adverbs, nouns/verbs, and polite opinion expressions.
+        </p>
       </div>
 
       {!isSubmitted ? (
         <div className="space-y-6">
-          {TEST_QUESTIONS.map((q, idx) => (
+          {UNIT_1_TEST_QUESTIONS.map((q, idx) => (
             <div key={q.id} className="glass-panel p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-brand-500 uppercase">Question {idx + 1} • {q.skill}</span>
+                <span className="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
+                  Question {idx + 1} • {q.skill}
+                </span>
               </div>
               <h3 className="font-bold text-base text-slate-900 dark:text-white leading-relaxed">{q.question}</h3>
               <div className="space-y-2">
@@ -122,7 +151,7 @@ export default function TestPage() {
                       onClick={() => handleSelect(q.id, opt)}
                       className={`w-full p-4 rounded-xl border text-left text-sm transition-all ${
                         isSelected
-                          ? 'bg-brand-500 text-white border-brand-600 font-bold shadow-md'
+                          ? 'bg-brand-600 text-white border-brand-700 font-bold shadow-md'
                           : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-brand-400'
                       }`}
                     >
@@ -139,7 +168,7 @@ export default function TestPage() {
             onClick={handleSubmit}
             className="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 disabled:opacity-50 text-white font-extrabold text-base shadow-xl shadow-amber-500/20 transition-all flex items-center justify-center gap-2"
           >
-            <Sparkles className="w-5 h-5" /> Submit Diagnostic Test
+            <Sparkles className="w-5 h-5" /> Submit Unit 1 Diagnostic Test
           </button>
         </div>
       ) : (
@@ -150,14 +179,14 @@ export default function TestPage() {
           </div>
 
           <div className="space-y-1">
-            <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">Diagnostic Score Report</h2>
-            <p className="text-sm text-slate-500">Unit 1 Assessment Results</p>
+            <h2 className="text-3xl font-black text-slate-900 dark:text-white">Unit 1 Assessment Report</h2>
+            <p className="text-sm text-slate-500">Navigate B1 Pre-Intermediate: Unit 1 Time</p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border">
               <span className="text-xs text-slate-400 font-bold uppercase">Score</span>
-              <div className="text-2xl font-black text-brand-500">{score} / {TEST_QUESTIONS.length}</div>
+              <div className="text-2xl font-black text-brand-500">{score} / {UNIT_1_TEST_QUESTIONS.length}</div>
             </div>
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border">
               <span className="text-xs text-slate-400 font-bold uppercase">Accuracy</span>
@@ -169,13 +198,13 @@ export default function TestPage() {
             </div>
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border">
               <span className="text-xs text-slate-400 font-bold uppercase">Wrong</span>
-              <div className="text-2xl font-black text-rose-500">{TEST_QUESTIONS.length - score}</div>
+              <div className="text-2xl font-black text-rose-500">{UNIT_1_TEST_QUESTIONS.length - score}</div>
             </div>
           </div>
 
           <button
             onClick={() => router.push('/dashboard')}
-            className="w-full py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold transition-all"
+            className="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold transition-all shadow-md"
           >
             Return to Dashboard
           </button>

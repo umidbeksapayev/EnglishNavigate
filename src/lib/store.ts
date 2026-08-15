@@ -1,7 +1,7 @@
 import { Level, Unit, Lesson, Exercise, VocabularyItem, UnitVideo, UnitChecklistItem, UserProgressState, SkillType } from '@/types/database';
 import { INITIAL_LEVELS, INITIAL_UNITS, INITIAL_LESSONS, INITIAL_EXERCISES, INITIAL_VOCABULARY, INITIAL_VIDEOS, INITIAL_CHECKLIST } from './seed-data';
 
-const PROGRESS_STORAGE_KEY = 'english_navigate_user_progress_v1';
+const PROGRESS_STORAGE_KEY = 'english_navigate_user_progress_v2';
 
 export class AppStore {
   private static instance: AppStore;
@@ -15,9 +15,9 @@ export class AppStore {
   private checklist: UnitChecklistItem[] = INITIAL_CHECKLIST;
 
   private progress: UserProgressState = {
-    currentLevelId: 'level-b1',
-    currentUnitId: 'unit-b1-1',
-    currentLessonId: 'lesson-b1-1-1',
+    currentLevelId: 'level-a2',
+    currentUnitId: 'unit-preint-1',
+    currentLessonId: 'lesson-1-1',
     completedExerciseIds: [],
     completedVideoIds: [],
     completedChecklistIds: [],
@@ -118,11 +118,10 @@ export class AppStore {
   }
 
   // Actions
-  public completeExercise(exerciseId: string, skillCategory?: SkillType) {
+  public completeExercise(exerciseId: string) {
     if (!this.progress.completedExerciseIds.includes(exerciseId)) {
       this.progress.completedExerciseIds.push(exerciseId);
 
-      // Auto update corresponding checklist item if exists
       const checklistMatch = this.checklist.find((c) => c.exerciseId === exerciseId);
       if (checklistMatch && !this.progress.completedChecklistIds.includes(checklistMatch.id)) {
         this.progress.completedChecklistIds.push(checklistMatch.id);
@@ -187,15 +186,15 @@ export class AppStore {
     const pct = Math.round((completedEx / totalEx) * 100);
 
     this.progress.skillProgress = {
-      Vocabulary: Math.min(100, Math.round(pct * 1.1)),
+      Vocabulary: Math.min(100, Math.round(pct * 1.2)),
       Grammar: Math.min(100, pct),
-      Reading: Math.min(100, Math.round(pct * 0.9)),
-      Listening: Math.min(100, Math.round(pct * 0.95)),
+      Reading: Math.min(100, Math.round(pct * 1.1)),
+      Listening: Math.min(100, this.progress.completedExerciseIds.some(id => this.getExerciseById(id)?.type === 'LISTENING') ? 100 : Math.round(pct * 0.9)),
       Speaking: Math.min(100, this.progress.completedExerciseIds.some(id => this.getExerciseById(id)?.type === 'SPEAKING') ? 100 : 0),
       Writing: Math.min(100, this.progress.completedExerciseIds.some(id => this.getExerciseById(id)?.type === 'WRITING') ? 100 : 0),
       Video: this.progress.completedVideoIds.length > 0 ? 100 : 0,
       Review: Math.min(100, pct),
-      Test: this.progress.testScores['unit-b1-1'] ? Math.round((this.progress.testScores['unit-b1-1'].score / this.progress.testScores['unit-b1-1'].total) * 100) : 0,
+      Test: this.progress.testScores['unit-preint-1'] ? Math.round((this.progress.testScores['unit-preint-1'].score / this.progress.testScores['unit-preint-1'].total) * 100) : 0,
     };
   }
 
@@ -204,15 +203,6 @@ export class AppStore {
     if (!unitChecklist.length) return 0;
     const completedCount = unitChecklist.filter((c) => c.isCompleted).length;
     return Math.round((completedCount / unitChecklist.length) * 100);
-  }
-
-  // Admin mutation methods
-  public addExercise(exercise: Exercise) {
-    this.exercises.push(exercise);
-  }
-
-  public addVocabulary(item: VocabularyItem) {
-    this.vocabulary.push(item);
   }
 }
 
